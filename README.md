@@ -39,10 +39,10 @@ receipts.mjs — the series (oldest first)
   sessions : 2 read  ·  claims : 4  ·  failed : 1  (25.0%)
 
   session                   claims  failed
-  2026-12-03-planted.jsonl       2       1
   2026-12-02-flat.jsonl          2       0
+  2026-12-03-planted.jsonl       2       1
 
-  kink: none — no kind’s failure rate rose across the series
+  kink: entry exists — 0/1 → 1/1
   (a small series is a hint, not a verdict — run it over a week of closes)
 ```
 
@@ -65,7 +65,7 @@ Paths print in the platform's own separators — Linux shows `/`. `node check.mj
 
 ## Install
 
-Two ways in.
+Two ways in, both run before they were written here.
 
 ```console
 # from a clone
@@ -143,7 +143,7 @@ $ node check.mjs
 check: 7 of 7 claims held
 ```
 
-A self-test is only worth what it catches, so the bench injects one plausible bug at a time into a copy of the tool and fails if the self-test still passes. One of the fourteen is the filesystem's own boundary — a case mismatch is only visible where paths ignore case — so the bench names it *not applicable* on a case-sensitive filesystem rather than counting a capture it cannot see, and CI runs both platforms so it is caught where it can be shown.
+A self-test is only worth what it catches, so the bench injects one plausible bug at a time into a copy of the tool and fails if the self-test still passes. The line above is Windows, where all fourteen can show; on a case-sensitive filesystem it reads `13 caught · 0 missed · 1 not applicable`, because one of the fourteen is the filesystem's own boundary — a case mismatch is only visible where paths ignore case — so the bench names it *not applicable* there rather than counting a capture it cannot see, and CI runs both platforms so it is caught where it can be shown.
 
 ## Credits
 

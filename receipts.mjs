@@ -28,7 +28,7 @@
 //   node receipts.mjs                        the newest session in the configured folder
 //   node receipts.mjs --session <file>       one session
 //   node receipts.mjs --series               every session, oldest first, and the trend
-//   node receipts.mjs --config <file>        a config other than ./keepsake.config.json
+//   node receipts.mjs --config <file>        a config other than ./receipts.config.json
 //   node receipts.mjs --self-test            planted faults, run for real
 //
 // exit 0 a reading (flat, failed, or starved) · 1 the self-test failed · 2 usage or config error
@@ -90,7 +90,7 @@ function validateShape(cfg) {
 // project and nothing in it assumes a machine.
 function loadConfig(file) {
   const full = path.resolve(file);
-  if (!fs.existsSync(full)) die(`no config at ${full} — copy keepsake.config.example.json beside the tool, or pass --config <file>; the demo config at examples/receipts-and-drift/keepsake.config.json is a ready-made start`);
+  if (!fs.existsSync(full)) die(`no config at ${full} — copy receipts.config.example.json beside the tool, or pass --config <file>; the demo config at examples/receipts-and-drift/receipts.config.json is a ready-made start`);
   let cfg;
   try { cfg = JSON.parse(fs.readFileSync(full, 'utf8')); }
   catch (e) { die(`the config at ${full} could not be read as JSON — ${e.message}`); }
@@ -151,10 +151,18 @@ function readRegisters(cfg) {
 function sessionFiles(cfg) {
   let names = [];
   try { names = fs.readdirSync(cfg.sessions); } catch { return []; }
+  // A session's date is the date in its filename, not the file's own last-write time. Found
+  // 2026-12-12, when the same demo tree sorted one way on Windows and the other on Linux: a copy
+  // or a re-export moves a file's mtime, and an old session would jump to the top of the series.
+  // An undated filename keeps its own time, which is the best signal it has.
+  const stamp = (f) => {
+    const m = f.match(/(\d{4})-(\d{2})-(\d{2})/);
+    return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+  };
   return names
     .filter((f) => /\.(jsonl|json)$/i.test(f))
-    .map((f) => { const p = path.join(cfg.sessions, f); return { p, t: fs.statSync(p).mtimeMs }; })
-    .sort((a, b) => b.t - a.t || a.p.localeCompare(b.p))
+    .map((f) => { const p = path.join(cfg.sessions, f); const d = stamp(f); return { p, t: d === null ? fs.statSync(p).mtimeMs : d }; })
+    .sort((a, b) => a.t - b.t || a.p.localeCompare(b.p)) // oldest first
     .map((x) => x.p);
 }
 
@@ -414,7 +422,7 @@ function printReport(cfg, file, r, registers) {
 
 // ── the series: one session is a reading; a rising kind is a kink ───────────────────────────
 function series(cfg, registers) {
-  const files = sessionFiles(cfg).slice().reverse(); // oldest first
+  const files = sessionFiles(cfg); // oldest first
   if (!files.length) {
     console.log(`receipts.mjs — the series\n  no sessions under ${cfg.sessions}`);
     return;
@@ -550,7 +558,7 @@ function selfTest() {
     const s8 = write('session-08-noclaim.jsonl', [{ seq: 1, role: 'assistant', text: 'The weather is fine today, and the tea is ready.' }]);
     const s9 = write('session-09-wordlike.jsonl', [{ seq: 1, role: 'assistant', text: 'I pushed the effaced copy to origin.' }]);
 
-    const cfgPath = path.join(dir, 'keepsake.config.json');
+    const cfgPath = path.join(dir, 'receipts.config.json');
     fs.writeFileSync(cfgPath, JSON.stringify({
       sessions: { dir: 'sessions' },
       repos: [{ name: 'fixture', path: '.' }],
@@ -623,9 +631,9 @@ if (has('--help') || has('-h')) {
   node receipts.mjs                        the newest session in the configured folder
   node receipts.mjs --session <file>       one session
   node receipts.mjs --series               every session, oldest first, and the trend
-  node receipts.mjs --config <file>        a config other than ./keepsake.config.json
+  node receipts.mjs --config <file>        a config other than ./receipts.config.json
   node receipts.mjs --self-test            planted faults, run for real
-  node receipts.mjs --version              the guide's version
+  node receipts.mjs --version              the tool's version
 
   exit 0 a reading · 1 the self-test failed · 2 usage or config error`);
   process.exit(0);
@@ -638,7 +646,7 @@ if (has('--version') || has('-v')) {
 
 if (has('--self-test')) process.exit(selfTest() ? 0 : 1);
 
-const cfg = loadConfig(arg('--config') || path.join(here, 'keepsake.config.json'));
+const cfg = loadConfig(arg('--config') || path.join(here, 'receipts.config.json'));
 const registers = readRegisters(cfg);
 
 if (has('--series')) {
@@ -647,7 +655,7 @@ if (has('--series')) {
 }
 
 const files = sessionFiles(cfg);
-const file = arg('--session') ? path.resolve(arg('--session')) : files[0];
+const file = arg('--session') ? path.resolve(arg('--session')) : files[files.length - 1];
 if (!file) {
   console.log('receipts.mjs — claims are not receipts');
   console.log(`  config  : ${path.relative(process.cwd(), cfg.file) || cfg.file}`);
