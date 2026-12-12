@@ -1,0 +1,12 @@
+{
+  "_readme": "The receipts audit's config. Copy beside your project and point it at yours. Every path resolves against this file's own folder. sessions.dir holds one JSON object per line per session (role + text); sessions.exclude names files a rig fishes with, so they never enter the series. repos is every git repository a hash claim may live in. registers is every file that numbers things — the word a session writes, and a pattern whose first group is the number. notes is every root a [[note]] resolves against. origin is the repo whose pushed state is settled.",
+  "sessions": { "dir": "sessions", "exclude": [] },
+  "repos": [
+    { "name": "this project", "path": "." }
+  ],
+  "registers": [
+    { "name": "the log", "claim": "Entry", "files": ["LOG.md"], "pattern": "^## .*?Entry\\s+(\\d+)\\b" }
+  ],
+  "notes": ["."],
+  "origin": { "repo": "this project", "branch": "main" }
+}

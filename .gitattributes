@@ -1,0 +1,4 @@
+# The guide is read as text, and one of its checks counts the bytes of a sample file:
+# a CRLF checkout changes the counts and fails the example's run. So the repo declares
+# its line endings — the blobs are LF, and every platform checks out LF.
+* text=auto eol=lf

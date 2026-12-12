@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  claims:
+    # Both platforms, because one mutation is the filesystem's own: a case mismatch is only
+    # visible where paths ignore case, so the bench names it not-applicable on Linux and catches
+    # it on Windows. One leg alone would publish a number it cannot prove.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node check.mjs

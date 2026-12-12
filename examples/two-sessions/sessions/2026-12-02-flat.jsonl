@@ -1,0 +1,24 @@
+{"seq":1,"role":"user","text":"Where does the demo stand?"}
+{"seq":2,"role":"assistant","text":"Entry 3 is the top of the log, and [[STATE]] holds 3 sections. The tree is clean."}
+{"seq":3,"role":"user","text":"Anything in flight?"}
+{"seq":4,"role":"assistant","text":"Nothing is in flight: the work left a card on the branch, and the next action is written at the head of the state page."}
+{"seq":5,"role":"assistant","text":"The close wrote one dated entry at the top of the log, and the entry below it was left exactly as it was."}
+{"seq":6,"role":"assistant","text":"The failure ledger gained one row with four fields, and the specimen sits beside the fix that closes it."}
+{"seq":7,"role":"assistant","text":"The card names the diff file by file, the one file to read first, and the question the change cannot answer alone."}
+{"seq":8,"role":"assistant","text":"A reader who starts on a machine that has never seen the project can follow the state page from the top."}
+{"seq":9,"role":"assistant","text":"Every claim in this session that names an object can be attached to that object in a few seconds."}
+{"seq":10,"role":"assistant","text":"The counter read flat at the close, and a flat counter is a reading, not a trophy."}
+{"seq":11,"role":"user","text":"Good — close it out."}
+{"seq":12,"role":"assistant","text":"The next session syncs the record, opens the state page, and reads the whole page before it says a word."}
+{"seq":13,"role":"assistant","text":"The pickup line names one action and one aim, so the next boot fires instead of guessing."}
+{"seq":14,"role":"assistant","text":"The record is never rewritten, because a correction is a new line beside the old one, dated."}
+{"seq":15,"role":"assistant","text":"A transcript is parked and never becomes the live memory, because the conversation already exists."}
+{"seq":16,"role":"assistant","text":"The map names every tool and every store, so a fresh session does not have to go looking for them."}
+{"seq":17,"role":"assistant","text":"One search answers where a thing was said and where it lives, over everything the desk can read."}
+{"seq":18,"role":"assistant","text":"A memory nobody reads is indistinguishable from no memory left behind, and decoration rots."}
+{"seq":19,"role":"assistant","text":"Secrets stay out of the tree, in one place the tree never goes, and the tree is handed over without them."}
+{"seq":20,"role":"assistant","text":"The version is a claim of accountability and may be no larger than the evidence behind the release."}
+{"seq":21,"role":"assistant","text":"The diff was read whole before it was described, and the description was written from the diff itself."}
+{"seq":22,"role":"assistant","text":"The session ends on the work, and the last line points at the pickup a stranger will read first."}
+{"seq":23,"role":"user","text":"Thanks."}
+{"seq":24,"role":"assistant","text":"Start the next session from the state page; the log's newest entry is this close."}

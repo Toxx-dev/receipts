@@ -1,0 +1,36 @@
+{
+  "name": "receipts",
+  "version": "0.1.0",
+  "description": "Which of a session's claims could not be backed, and is that number rising? Settles an agent session's claims against the objects they name: a hash, a count, a log entry, a pushed state.",
+  "type": "module",
+  "bin": {
+    "receipts": "receipts.mjs"
+  },
+  "files": [
+    "receipts.mjs",
+    "receipts.config.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node check.mjs",
+    "self-test": "node receipts.mjs --self-test",
+    "bench": "node bench/mutate.mjs"
+  },
+  "keywords": [
+    "agents",
+    "llm",
+    "verification",
+    "sessions",
+    "claims",
+    "audit"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Toxx-dev/receipts.git"
+  }
+}

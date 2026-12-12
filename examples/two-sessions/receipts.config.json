@@ -1,0 +1,30 @@
+{
+  "repos": [
+    {
+      "path": ".",
+      "name": "this project"
+    }
+  ],
+  "notes": [
+    "."
+  ],
+  "sessions": {
+    "dir": "sessions",
+    "exclude": []
+  },
+  "origin": {
+    "branch": "main",
+    "repo": "this project"
+  },
+  "_readme": "The receipts audit's demo: two sessions and one log. Every path resolves against this file's own folder.",
+  "registers": [
+    {
+      "pattern": "^## .*?Entry\\s+(\\d+)\\b",
+      "files": [
+        "LOG.md"
+      ],
+      "claim": "Entry",
+      "name": "the log"
+    }
+  ]
+}
